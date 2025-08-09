@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Registration Form - SMIT (Clone)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --green:#7fbf2f;
+      --border:#9cc64a;
+      --muted:#8b8b8b;
+      --blue:#4aa3e0;
+      --maxw:1100px;
+      font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;
+    }
+    *{box-sizing:border-box}
+    body{background:#fafafa;margin:0;padding:30px;display:flex;justify-content:center}
+    .container{width:100%;max-width:var(--maxw);background:#fff;padding:28px;border-radius:6px;box-shadow:0 6px 20px rgba(0,0,0,0.06)}
+    header{display:flex;align-items:center;gap:18px}
+    .logo{display:flex;flex-direction:column}
+    h1{margin:0;font-size:20px;color:#333}
+    p.sub{margin:4px 0 14px;color:var(--muted);font-size:13px}
+    form .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .full{grid-column:1/-1}
+    label{display:block;font-size:13px;color:#3b3b3b;margin-bottom:6px}
+    input[type=text],input[type=email],input[type=date],select,textarea{width:100%;padding:10px 12px;border:2px solid var(--border);border-radius:4px;font-size:14px}
+    select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--border) 50%), linear-gradient(135deg,var(--border) 50%,transparent 50%);background-position:calc(100% - 16px) calc(1em + 2px), calc(100% - 10px) calc(1em + 2px);background-size:5px 5px,5px 5px;background-repeat:no-repeat}
+    .filewrap{display:flex;align-items:center;gap:12px}
+    .upload-box{border:2px dashed var(--border);padding:18px;border-radius:6px;text-align:center;width:140px}
+    .notes{font-size:12px;color:var(--muted);margin-top:6px}
+    .row{display:flex;gap:10px}
+    .checkbox-row{display:flex;align-items:center;gap:8px}
+    button{background:var(--blue);border:none;color:#fff;padding:10px 16px;border-radius:4px;font-weight:600;cursor:pointer}
+    button:disabled{opacity:0.6;cursor:not-allowed}
+    .footnote{font-size:12px;color:#666;margin-top:12px}
+    .recaptcha-placeholder{border:1px solid #ddd;padding:8px;border-radius:4px;background:#f7f7f7}
+    @media(max-width:880px){.grid{grid-template-columns:1fr}}
+    .msg{margin-top:12px;padding:10px;border-radius:4px}
+    .msg.success{background:#e6fbff;color:#034e6b}
+    .msg.error{background:#fff0f0;color:#7a1a1a}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <img src="./images/abc.jpg.JPG" alt="logo" width="100%">
+      </div>
+    </header>
+
+    <form id="regForm">
+      <div class="grid" style="margin-top:14px">
+        <div>
+          <label for="country">Select country</label>
+          <select id="country" name="country"><option value="">Select country</option><option>Pakistan</option><option>Other</option></select>
+        </div>
+        <div>
+          <label for="city">Select city</label>
+          <select id="city" name="city"><option value="">Select city</option><option>Karachi</option><option>Lahore</option></select>
+        </div>
+        <div>
+          <label for="course">Select course or event</label>
+          <select id="course" name="course"><option value="">Select course or event</option><option>ACIT</option><option>Graphic Design</option></select>
+        </div>
+        <div>
+          <label for="proficiency">Select your computer proficiency</label>
+          <select id="proficiency" name="proficiency"><option value="">Select your computer proficiency</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+        </div>
+        <div>
+          <label for="fullname">Full name</label>
+          <input id="fullname" name="fullname" type="text" placeholder="Full name">
+        </div>
+        <div>
+          <label for="father">Father name</label>
+          <input id="father" name="father" type="text" placeholder="Father name">
+        </div>
+        <div>
+          <label for="email">Email</label>
+          <input id="email" name="email" type="email" placeholder="Email">
+        </div>
+        <div>
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="text" placeholder="Phone">
+        </div>
+        <div>
+          <label for="cnic">CNIC</label>
+          <input id="cnic" name="cnic" type="text" placeholder="CNIC">
+        </div>
+        <div>
+          <label for="fcnic">Father's CNIC (optional)</label>
+          <input id="fcnic" name="fcnic" type="text" placeholder="Father's CNIC (optional)">
+        </div>
+        <div>
+          <label for="dob">Date of birth</label>
+          <input id="dob" name="dob" type="date">
+        </div>
+        <div>
+          <label for="gender">Select gender</label>
+          <select id="gender" name="gender"><option value="">Select gender</option><option>Male</option><option>Female</option><option>Other</option></select>
+        </div>
+        <div class="full">
+          <label for="address">Address</label>
+          <textarea id="address" name="address" rows="2"></textarea>
+        </div>
+        <div>
+          <label for="qualification">Last qualification</label>
+          <select id="qualification" name="qualification"><option value="">Last qualification</option><option>Primary</option><option>Matric</option><option>Inter</option><option>Graduate</option></select>
+        </div>
+        <div>
+          <label for="laptop">Do you have a Laptop?</label>
+          <select id="laptop" name="laptop"><option value="">Do you have a Laptop?</option><option>Yes</option><option>No</option></select>
+        </div>
+        <div class="full">
+          <label>Picture</label>
+          <div class="filewrap">
+            <div class="upload-box">
+              <input id="picture" name="picture" type="file" accept="image/*">
+            </div>
+            <div>
+              <div class="notes">White or blue background recommended. Max size 2MB. JPG/PNG.</div>
+            </div>
+          </div>
+        </div>
+        <div class="full">
+          <ol style="padding-left:18px;margin:6px 0 8px;color:#555;font-size:13px">
+            <li>I hereby declare that the data and facts mentioned herein are true and correct.</li>
+            <li>Defiance will render my admission cancelled at any point in time.</li>
+            <li>Upon completion, I will complete the required project by SMIT.</li>
+            <li>It's mandatory for female students to wear abaya/hijab in the class.</li>
+          </ol>
+        </div>
+        <div class="full checkbox-row">
+          <input type="checkbox" id="agree">
+          <label for="agree">I agree to the terms and conditions</label>
+        </div>
+        <div class="full">
+          <div class="recaptcha-placeholder">reCAPTCHA placeholder</div>
+        </div>
+        <div class="full" style="display:flex;justify-content:flex-end;align-items:center;gap:12px">
+          <button type="submit" id="submitBtn">SUBMIT</button>
+        </div>
+      </div>
+      <div id="msg" class="msg" style="display:none"></div>
+    </form>
+  </div>
+
+  <!-- Supabase JS -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Replace with your own Supabase project credentials
+    const SUPABASE_URL = 'https://YOUR_PROJECT_URL.supabase.co';
+    const SUPABASE_KEY = 'YOUR_PUBLIC_ANON_KEY';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+    const form = document.getElementById('regForm');
+    const msgEl = document.getElementById('msg');
+    const submitBtn = document.getElementById('submitBtn');
+
+    function showMessage(text, type='success') {
+      msgEl.style.display = 'block';
+      msgEl.className = 'msg ' + (type === 'success' ? 'success' : 'error');
+      msgEl.textContent = text;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      submitBtn.disabled = true;
+      showMessage('Saving... Please wait', 'success');
+
+      const data = {
+        country: form.country.value,
+        city: form.city.value,
+        course: form.course.value,
+        proficiency: form.proficiency.value,
+        fullname: form.fullname.value,
+        father: form.father.value,
+        email: form.email.value,
+        phone: form.phone.value,
+        cnic: form.cnic.value,
+        father_cnic: form.fcnic.value,
+        dob: form.dob.value,
+        gender: form.gender.value,
+        address: form.address.value,
+        qualification: form.qualification.value,
+        laptop: form.laptop.value,
+        agreed: form.querySelector('#agree').checked
+      };
+
+      // Required field check
+      if (!data.fullname || !data.phone || !data.email || !data.agreed) {
+        showMessage('Please fill required fields (Full name, Phone, Email) and accept terms.', 'error');
+        submitBtn.disabled = false;
+        return;
+      }
+
+      // Handle file upload
+      let avatarPath = null;
+      const fileInput = document.getElementById('picture');
+      if (fileInput.files.length > 0) {
+        const file = fileInput.files[0];
+        const ext = file.name.split('.').pop();
+        const filename = `avatars/${Date.now()}_${Math.random().toString(36).substring(2)}.${ext}`;
+
+        const { error: uploadError } = await supabaseClient
+          .storage
+          .from('avatars')
+          .upload(filename, file, { cacheControl: '3600', upsert: false });
+
+        if (uploadError) {
+          showMessage('Image upload failed: ' + uploadError.message, 'error');
+          submitBtn.disabled = false;
+          return;
+        }
+        avatarPath = filename;
+      }
+
+      // Insert into registrations table
+      const insertPayload = { ...data, avatar: avatarPath };
+      const { error: insertError } = await supabaseClient
+        .from('registrations')
+        .insert([insertPayload]);
+
+      if (insertError) {
+        showMessage('Saving failed: ' + insertError.message, 'error');
+        submitBtn.disabled = false;
+        return;
+      }
+
+      showMessage('Registration saved successfully!', 'success');
+      form.reset();
+      submitBtn.disabled = false;
+    });
+  </script>
+</body>
+</html>
+
